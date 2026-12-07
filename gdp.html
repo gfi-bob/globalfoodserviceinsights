@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-09YVJDGDMQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-09YVJDGDMQ');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDP: size and growth in 21 markets — Market Trends — Global Foodservice Insights</title>
+<meta name="description" content="Gross domestic product in US dollars and real GDP growth for 21 markets, 2019–2025 with IMF projections for 2026 and 2027.">
+<meta property="og:title" content="GDP: size and growth in 21 markets — Market Trends — Global Foodservice Insights">
+<meta property="og:description" content="Gross domestic product in US dollars and real GDP growth for 21 markets, 2019–2025 with IMF projections for 2026 and 2027.">
+<meta property="og:site_name" content="Global Foodservice Insights">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Global Foodservice Insights" href="feed.xml">
+<link rel="icon" type="image/png" href="assets/mark.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#333333">
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Global Foodservice Insights home"><picture><source srcset="assets/logo-dark.png" media="(prefers-color-scheme: dark)"><img src="assets/logo.png" alt="Global Foodservice Insights" width="121" height="62"></picture></a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="digest/index.html">Food & Drink Weekly</a><a href="chain-marketing/index.html">Chain Marketing Weekly</a><a href="glp1/index.html">GLP-1 Weekly</a><a href="upf/index.html">UPF Weekly</a><a href="market-trends.html" aria-current="page">Market Trends</a><a href="glp1-usage.html">GLP-1 Usage</a><a href="about.html">About</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<header class="page-head">
+<p class="eyebrow">Market Trends · 21 markets</p>
+<h1>GDP: how big, and how fast is it growing?</h1>
+<p>The size of each economy in US dollars, and how fast it is growing after inflation. Restaurant spending tends to follow incomes, so this is the backdrop for the food-away-from-home figures in our spending tracker. 2026 and 2027 are IMF projections.</p>
+<nav class="mt-tabs" aria-label="Market Trends"><a href="market-trends.html">Overview</a><a href="spending.html">Food-away-from-home spending</a><a href="sentiment.html">Consumer sentiment</a><a href="gdp.html" aria-current="page">GDP</a><a href="inflation.html">Inflation</a><a href="unemployment.html">Unemployment</a></nav>
+</header>
+
+<section class="viz-root" id="tracker">
+<div class="viz-controls">
+  <div class="seg metrics" role="group" aria-label="Measure"><span class="seg-label">Measure</span><button type="button" class="metric-btn" data-m="0" aria-pressed="true">Size (US$)</button><button type="button" class="metric-btn" data-m="1" aria-pressed="false">Real growth (%)</button></div>
+  <div class="seg" id="seg-year" role="group" aria-label="Year"><span class="seg-label">Year</span></div>
+</div>
+<div class="viz-card">
+  <div class="viz-head">
+    <h2 id="viz-title"></h2>
+    <div class="viz-key" aria-hidden="true">
+      <span><i class="sw sw-solid"></i>IMF data</span>
+      <span><i class="sw sw-hatch"></i>IMF projection</span>
+      <span><i class="sw sw-med"></i>Median of all markets</span>
+    </div>
+  </div>
+  <p class="viz-sub" id="viz-sub"></p>
+  <div id="bars" class="bars" role="list"></div>
+  <p id="missing" class="viz-missing"></p>
+  <div id="tip" class="viz-tip" role="tooltip" hidden></div>
+</div>
+<p class="small-note" style="margin-top:10px">* Years marked with an asterisk are IMF projections.</p>
+</section>
+
+<section class="viz-root" id="trends">
+<div class="section-head"><h2>Trends by country</h2></div>
+<p class="small-note">Pick up to six countries. The dashed gray line is the median of all markets.</p>
+<div class="viz-controls"><div class="seg" role="group" aria-label="Scale" id="tr-index"><span class="seg-label">Scale</span><button type="button" data-ix="0" aria-pressed="true">US$</button><button type="button" data-ix="1" aria-pressed="false">Index, 2019 = 100</button></div></div>
+<div class="tr-chips" id="tr-chips" role="group" aria-label="Countries"></div>
+<div class="viz-card">
+  <div class="viz-head"><h2 id="tr-title"></h2><div class="tr-legend" id="tr-legend"></div></div>
+  <div class="tr-wrap"><svg id="tr-svg" role="img" aria-labelledby="tr-title"></svg><div id="tr-tip" class="viz-tip" hidden></div></div>
+  <p id="tr-note" class="viz-missing"></p>
+</div>
+</section>
+
+<section class="data-section">
+<div class="section-head"><h2 id="table-title">All figures</h2><button type="button" class="dl" id="dl">Download data (CSV)</button></div>
+<p class="small-note">Shaded columns are IMF projections. A dash means the IMF publishes no figure.</p>
+<div class="table-scroll"><table class="data-table" id="table"></table></div>
+</section>
+
+<section class="data-section">
+<div class="section-head"><h2>Source and definitions</h2></div>
+<div class="method">
+<p><strong>Source:</strong> International Monetary Fund, <em>World Economic Outlook</em> database, October 2026 edition (retrieved December 7, 2026 from the IMF DataMapper). The IMF builds these series from each country's national statistics and fills the most recent years with its own estimates where official data are not yet complete; 2026 and 2027 are IMF projections. Using one source for every market keeps definitions consistent across countries.</p>
+<p><strong>GDP size</strong> is gross domestic product at current prices, converted to US dollars by the IMF. Year-to-year changes therefore mix real growth, inflation and exchange-rate moves: Japan's dollar GDP shrank in 2022–2024 largely because the yen fell, and Nigeria's halved in 2024 after the naira was devalued.</p>
+<p><strong>Real GDP growth</strong> is the change in GDP at constant prices, so it strips out inflation. This is the standard headline growth rate.</p>
+<p>We show GDP rather than GNP (gross national product) because GDP is what national statistics offices and the IMF publish on a comparable basis for every market here. For these 21 economies the two move closely together.</p>
+<p>The IMF updates the World Economic Outlook each April and October; we check for new figures monthly.</p>
+</div>
+</section>
+</div>
+
+<style>
+.viz-root { --bar: #1f8f99; --bar-ink: #23272a; --track: #eef2f5; --zero: #8e989e; }
+@media (prefers-color-scheme: dark) { .viz-root { --bar: #3fb3bc; --bar-ink: #e9edf0; --track: #232a2f; --zero: #6b757b; } }
+.viz-controls { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 28px 0 14px; }
+.seg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.seg-label { font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-right: 4px; }
+.seg button { font: 600 14px/1 var(--sans); color: var(--ink-2); background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 13px; cursor: pointer; }
+.seg button:hover { border-color: var(--ink-3); color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.viz-card { position: relative; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 24px 18px; }
+.viz-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 14px; }
+.viz-head h2 { font: 700 24px/1.2 var(--serif); margin: 0; }
+.viz-key { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); }
+.viz-key span { display: inline-flex; align-items: center; gap: 7px; }
+.sw { display: inline-block; width: 18px; height: 10px; border-radius: 2px; }
+.sw-solid { background: var(--bar); }
+.sw-hatch, .bar.proxy .fill { background: repeating-linear-gradient(135deg, var(--bar) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1.5px var(--bar); }
+.bars { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; row-gap: 4px; }
+.bar { display: contents; }
+.bar .name { font-size: 14.5px; color: var(--ink); padding: 6px 12px 6px 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .name small { display: block; font-size: 11px; color: var(--ink-3); letter-spacing: .02em; }
+.bar .plot { position: relative; height: 28px; align-self: center; cursor: default; outline: none; }
+.bar .plot:focus-visible { box-shadow: 0 0 0 2px var(--paprika); border-radius: 3px; }
+.bar .fill { position: absolute; top: 5px; height: 18px; background: var(--bar); }
+.bar .fill.pos { border-radius: 0 4px 4px 0; }
+.bar .fill.neg { border-radius: 4px 0 0 4px; }
+.bar .val { position: absolute; top: 5px; font: 600 13px/18px var(--sans); color: var(--bar-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zero-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--zero); }
+.viz-missing { color: var(--ink-3); font-size: 13.5px; margin: 14px 0 0; }
+.viz-tip { position: absolute; z-index: 5; max-width: 300px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.45; padding: 10px 12px; border-radius: 6px; pointer-events: none; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.viz-tip b { font-size: 14px; }
+.data-section { margin: 8px 0 40px; }
+.small-note { color: var(--ink-3); font-size: 14px; margin: 0 0 12px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+.data-table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 7px 7px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; position: sticky; left: 0; background: var(--card); }
+.data-table thead th { font: 700 11.5px/1.3 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.data-table thead tr.grp th { border-bottom: none; color: var(--ink-3); text-align: center; }
+.data-table td.sep, .data-table th.sep { border-left: 2px solid var(--rule); }
+.data-table td.na { color: var(--ink-3); }
+.data-table .flag { color: var(--paprika); cursor: help; margin-left: 3px; font-size: 10px; vertical-align: 2px; }
+.data-table tr.region td { font: 700 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); background: var(--paper); text-align: left; padding-top: 14px; }
+.data-table .ptag { display: block; font-size: 11px; color: var(--ink-3); }
+.flag-demo { color: var(--paprika); font-size: 10px; }
+.method p { max-width: 72ch; color: var(--ink-2); }
+.source-list { padding-left: 18px; color: var(--ink-2); font-size: 14.5px; max-width: 90ch; }
+.source-list li { margin-bottom: 8px; }
+.teaser { color: var(--ink-2); max-width: 70ch; margin: 0 0 8px; }
+@media (max-width: 640px) { .bars { grid-template-columns: 112px 1fr; } .bar .name { font-size: 13px; } .viz-card { padding: 18px 14px; } }
+
+.tr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.tr-chips button { font: 500 13px/1 var(--sans); color: var(--ink-2); background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 7px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.tr-chips button:hover { border-color: var(--ink-3); color: var(--ink); }
+.tr-chips button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.tr-chips button i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tr-chips button:disabled { opacity: .45; cursor: not-allowed; }
+.tr-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--ink-2); }
+.tr-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.tr-legend i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.tr-wrap { position: relative; }
+#tr-svg { width: 100%; height: 380px; display: block; overflow: visible; }
+#tr-svg text { font: 12px var(--sans); fill: var(--ink-3); }
+#tr-svg .lbl { font: 600 12px var(--sans); fill: var(--ink); }
+#tr-svg .grid { stroke: var(--rule); stroke-width: 1; }
+#tr-svg .zero { stroke: var(--zero); stroke-width: 1; }
+#tr-svg .xhair { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+</style>
+<style>
+.med-line { position: absolute; top: 2px; bottom: 2px; width: 0; border-left: 1.5px dashed var(--ink-3); opacity: .7; }
+.viz-sub { color: var(--ink-3); font-size: 14px; margin: -8px 0 14px; }
+.viz-key .sw-med { width: 0; height: 12px; border-left: 1.5px dashed var(--ink-3); border-radius: 0; }
+#tr-svg .proj-band { fill: var(--rule); opacity: .35; }
+#tr-svg .proj-lbl { font: 600 11px var(--sans); fill: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; }
+#tr-svg .med-lbl { fill: var(--ink-3); font-weight: 500; }
+.tr-legend i.med-sw { background: none; border-top: 2px dashed var(--ink-3); height: 0; }
+.viz-tip .muted { opacity: .75; }
+.data-table th.projcol, .data-table td.projcol { background: color-mix(in srgb, var(--rule) 35%, var(--card)); }
+.dl { font: 600 13px/1 var(--sans); color: var(--ink-2); background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 8px 13px; cursor: pointer; }
+.dl:hover { border-color: var(--ink-3); color: var(--ink); }
+.seg.metrics { margin-right: 10px; }
+</style>
+<script>
+window.GFI_MACRO = {"years":["2019","2020","2021","2022","2023","2024","2025","2026","2027"],"proj_from":"2026","default_year":"2025","countries":[{"iso":"USA","name":"United States","region":"Americas","NGDPD":{"2019":21539.975,"2020":21375.275,"2021":23745.85,"2022":26059.725,"2023":27825.875,"2024":29381.025,"2025":30861.3,"2026":32642.373,"2027":34441.607},"NGDP_RPCH":{"2019":2.6,"2020":-2.1,"2021":6.3,"2022":2.4,"2023":2.9,"2024":3,"2025":2.3,"2026":2.3,"2027":2.3},"PCPIPCH":{"2019":1.8,"2020":1.3,"2021":4.7,"2022":8,"2023":4.1,"2024":3,"2025":2.7,"2026":3.6,"2027":2.8},"LUR":{"2019":3.7,"2020":8.1,"2021":5.4,"2022":3.7,"2023":3.6,"2024":4,"2025":4.3,"2026":4.2,"2027":4}},{"iso":"CAN","name":"Canada","region":"Americas","NGDPD":{"2019":1743.725,"2020":1655.685,"2021":2022.382,"2022":2200.567,"2023":2196.594,"2024":2270.076,"2025":2321.182,"2026":2490.256,"2027":2625.469},"NGDP_RPCH":{"2019":1.9,"2020":-5,"2021":6,"2022":4.7,"2023":2,"2024":2,"2025":1.9,"2026":1.1,"2027":1.7},"PCPIPCH":{"2019":1.9,"2020":0.7,"2021":3.4,"2022":6.8,"2023":3.9,"2024":2.4,"2025":2.1,"2026":2.8,"2027":2.4},"LUR":{"2019":5.7,"2020":9.7,"2021":7.5,"2022":5.3,"2023":5.4,"2024":6.4,"2025":6.9,"2026":6.5,"2027":6.3}},{"iso":"MEX","name":"Mexico","region":"Americas","NGDPD":{"2019":1304.106,"2020":1121.065,"2021":1316.569,"2022":1466.935,"2023":1794.673,"2024":1834.644,"2025":1835.039,"2026":2176.236,"2027":2314.518},"NGDP_RPCH":{"2019":-0.4,"2020":-8.4,"2021":6,"2022":3.7,"2023":3.1,"2024":1.5,"2025":0.5,"2026":1.5,"2027":1.8},"PCPIPCH":{"2019":3.6,"2020":3.4,"2021":5.7,"2022":7.9,"2023":5.5,"2024":4.7,"2025":3.8,"2026":3.8,"2027":3.6},"LUR":{"2019":3.5,"2020":4.4,"2021":4.1,"2022":3.3,"2023":2.8,"2024":2.7,"2025":2.6,"2026":2.8,"2027":2.8}},{"iso":"BRA","name":"Brazil","region":"Americas","NGDPD":{"2019":1873.286,"2020":1476.092,"2021":1670.65,"2022":1951.849,"2023":2191.137,"2024":2185.822,"2025":2279.918,"2026":2654.761,"2027":2796.144},"NGDP_RPCH":{"2019":1.2,"2020":-3.3,"2021":4.8,"2022":3,"2023":3.2,"2024":3.4,"2025":2.3,"2026":2.2,"2027":1.9},"PCPIPCH":{"2019":3.7,"2020":3.2,"2021":8.3,"2022":9.3,"2023":4.6,"2024":4.4,"2025":5,"2026":4.4,"2027":4.1},"LUR":{"2019":12,"2020":13.8,"2021":13.2,"2022":9.3,"2023":8,"2024":6.9,"2025":6,"2026":6.2,"2027":6.8}},{"iso":"GBR","name":"United Kingdom","region":"Europe","NGDPD":{"2019":2890.766,"2020":2734.94,"2021":3209.353,"2022":3204.984,"2023":3439.83,"2024":3713.618,"2025":4012.224,"2026":4268.446,"2027":4488.949},"NGDP_RPCH":{"2019":1.4,"2020":-10,"2021":8.5,"2022":5,"2023":0.4,"2024":1.1,"2025":1.2,"2026":1.3,"2027":1.2},"PCPIPCH":{"2019":1.8,"2020":0.9,"2021":2.6,"2022":9.1,"2023":7.3,"2024":2.5,"2025":3.4,"2026":3.3,"2027":2.8},"LUR":{"2019":3.8,"2020":4.6,"2021":4.6,"2022":3.8,"2023":4.1,"2024":4.3,"2025":4.9,"2026":5.3,"2027":5.3}},{"iso":"DEU","name":"Germany","region":"Europe","NGDPD":{"2019":3983.116,"2020":3969.002,"2021":4394.541,"2022":4226.711,"2023":4602.049,"2024":4746.909,"2025":5115.594,"2026":5471.299,"2027":5661.302},"NGDP_RPCH":{"2019":1.1,"2020":-4,"2021":4,"2022":1.9,"2023":-1,"2024":0,"2025":0.2,"2026":1.3,"2027":1.1},"PCPIPCH":{"2019":1.4,"2020":0.4,"2021":3.2,"2022":8.7,"2023":6,"2024":2.5,"2025":2.3,"2026":2.7,"2027":3.1},"LUR":{"2019":3,"2020":3.6,"2021":3.6,"2022":3.1,"2023":3.1,"2024":3.4,"2025":3.8,"2026":4,"2027":3.7}},{"iso":"FRA","name":"France","region":"Europe","NGDPD":{"2019":2723.094,"2020":2645.806,"2021":2968.405,"2022":2796.987,"2023":3065.011,"2024":3177.843,"2025":3382.595,"2026":3554.155,"2027":3648.999},"NGDP_RPCH":{"2019":2.1,"2020":-7.6,"2021":6.8,"2022":2.8,"2023":1.8,"2024":1.4,"2025":0.9,"2026":0.4,"2027":0.7},"PCPIPCH":{"2019":1.3,"2020":0.5,"2021":2.1,"2022":5.9,"2023":5.7,"2024":2.3,"2025":0.9,"2026":2.4,"2027":2.2},"LUR":{"2019":8.4,"2020":8,"2021":7.9,"2022":7.3,"2023":7.3,"2024":7.4,"2025":7.7,"2026":8.4,"2027":8.3}},{"iso":"ESP","name":"Spain","region":"Europe","NGDPD":{"2019":1403.651,"2020":1288.751,"2021":1462.216,"2022":1449.99,"2023":1618.344,"2024":1729.759,"2025":1908.602,"2026":2085.276,"2027":2193.416},"NGDP_RPCH":{"2019":2,"2020":-10.9,"2021":6.7,"2022":6.4,"2023":2.4,"2024":3.7,"2025":2.6,"2026":2.5,"2027":1.8},"PCPIPCH":{"2019":0.8,"2020":-0.3,"2021":3,"2022":8.3,"2023":3.4,"2024":2.9,"2025":2.7,"2026":3.7,"2027":2.7},"LUR":{"2019":14.1,"2020":15.5,"2021":14.9,"2022":13,"2023":12.2,"2024":11.3,"2025":10.5,"2026":9.8,"2027":9.8}},{"iso":"ITA","name":"Italy","region":"Europe","NGDPD":{"2019":2019.829,"2020":1905.956,"2021":2180.657,"2022":2105.723,"2023":2317.551,"2024":2382.717,"2025":2550.111,"2026":2701.737,"2027":2772.406},"NGDP_RPCH":{"2019":0.4,"2020":-8.9,"2021":8.9,"2022":4.8,"2023":0.9,"2024":0.8,"2025":0.5,"2026":0.8,"2027":0.6},"PCPIPCH":{"2019":0.7,"2020":-0.2,"2021":2,"2022":8.7,"2023":5.9,"2024":1.1,"2025":1.6,"2026":3.3,"2027":2.8},"LUR":{"2019":9.9,"2020":9.3,"2021":9.6,"2022":8.1,"2023":7.7,"2024":6.6,"2025":6.1,"2026":5.6,"2027":5.8}},{"iso":"POL","name":"Poland","region":"Europe","NGDPD":{"2019":602.592,"2020":605.93,"2021":689.253,"2022":695.734,"2023":812.959,"2024":921.667,"2025":1040.549,"2026":1133.088,"2027":1206.515},"NGDP_RPCH":{"2019":4.6,"2020":-2.1,"2021":7,"2022":5.3,"2023":0.3,"2024":3.2,"2025":3.7,"2026":3.4,"2027":2.5},"PCPIPCH":{"2019":2.3,"2020":3.4,"2021":5.1,"2022":14.4,"2023":11.4,"2024":3.6,"2025":3.6,"2026":3.2,"2027":2.8},"LUR":{"2019":3.3,"2020":3.2,"2021":3.4,"2022":2.9,"2023":2.8,"2024":2.9,"2025":3.1,"2026":3.2,"2027":3.2}},{"iso":"NGA","name":"Nigeria","region":"Africa","NGDPD":{"2019":668.219,"2020":598.725,"2021":609.479,"2022":645.682,"2023":487.347,"2024":252.109,"2025":290.491,"2026":386.671,"2027":467.9},"NGDP_RPCH":{"2019":2.2,"2020":-6.4,"2021":1.1,"2022":4.3,"2023":3.3,"2024":4.1,"2025":4,"2026":4.2,"2027":4.3},"PCPIPCH":{"2019":11.4,"2020":13.2,"2021":17,"2022":18.8,"2023":24.7,"2024":33.2,"2025":23,"2026":15.6,"2027":14.7},"LUR":{}},{"iso":"ZAF","name":"South Africa","region":"Africa","NGDPD":{"2019":389.245,"2020":337.876,"2021":419.878,"2022":407.43,"2023":381.334,"2024":401.076,"2025":427.141,"2026":489.083,"2027":517.579},"NGDP_RPCH":{"2019":0.3,"2020":-6.2,"2021":4.9,"2022":2.1,"2023":0.8,"2024":0.5,"2025":1.1,"2026":1,"2027":1.3},"PCPIPCH":{"2019":4.1,"2020":3.3,"2021":4.6,"2022":6.9,"2023":5.9,"2024":4.4,"2025":3.2,"2026":4.4,"2027":3.9},"LUR":{"2019":28.7,"2020":29.2,"2021":34.3,"2022":33.5,"2023":32.4,"2024":32.6,"2025":32.4,"2026":33.2,"2027":33}},{"iso":"IND","name":"India","region":"Asia-Pacific","NGDPD":{"2019":2780.889,"2020":2616.785,"2021":3090.875,"2022":3257.327,"2023":3511.702,"2024":3759.774,"2025":3908.964,"2026":4060.207,"2027":4521.197},"NGDP_RPCH":{"2019":3.9,"2020":-5.8,"2021":9.7,"2022":7.6,"2023":7.3,"2024":7.2,"2025":7.8,"2026":7,"2027":7},"PCPIPCH":{"2019":4.8,"2020":6.2,"2021":5.5,"2022":6.6,"2023":5.4,"2024":4.6,"2025":2,"2026":5,"2027":4.4},"LUR":{"2019":7.5,"2020":8.7,"2021":7.4,"2022":5.3,"2023":4.9,"2024":5,"2025":5,"2026":5,"2027":5}},{"iso":"IDN","name":"Indonesia","region":"Asia-Pacific","NGDPD":{"2019":1119.1,"2020":1059.055,"2021":1186.51,"2022":1319.101,"2023":1371.167,"2024":1396.302,"2025":1445.642,"2026":1479.954,"2027":1608.966},"NGDP_RPCH":{"2019":5,"2020":-2.1,"2021":3.7,"2022":5.3,"2023":5,"2024":5,"2025":5.1,"2026":5.1,"2027":5.1},"PCPIPCH":{"2019":2.8,"2020":2,"2021":1.6,"2022":4.1,"2023":3.7,"2024":2.3,"2025":1.9,"2026":3.3,"2027":2.8},"LUR":{"2019":5.3,"2020":7.1,"2021":6.5,"2022":5.9,"2023":5.3,"2024":4.9,"2025":4.9,"2026":4.7,"2027":4.7}},{"iso":"SGP","name":"Singapore","region":"Asia-Pacific","NGDPD":{"2019":376.827,"2020":351.227,"2021":441.111,"2022":514.253,"2023":511.182,"2024":572.877,"2025":603.87,"2026":667.889,"2027":706.656},"NGDP_RPCH":{"2019":1.2,"2020":-3.6,"2021":10.1,"2022":4,"2023":1.5,"2024":5.3,"2025":5,"2026":5,"2027":3},"PCPIPCH":{"2019":0.6,"2020":-0.2,"2021":2.3,"2022":6.1,"2023":4.8,"2024":2.4,"2025":0.9,"2026":2.3,"2027":2.2},"LUR":{"2019":2.3,"2020":3,"2021":2.7,"2022":2.1,"2023":1.9,"2024":2,"2025":2,"2026":2.1,"2027":2.1}},{"iso":"TWN","name":"Taiwan","region":"Asia-Pacific","NGDPD":{"2019":613.512,"2020":676.861,"2021":776.965,"2022":765.624,"2023":757.387,"2024":801.495,"2025":920.585,"2026":1019.596,"2027":1095.185},"NGDP_RPCH":{"2019":3.1,"2020":3.4,"2021":6.7,"2022":2.7,"2023":1.1,"2024":5.3,"2025":8.8,"2026":10.7,"2027":4.3},"PCPIPCH":{"2019":0.6,"2020":-0.2,"2021":2,"2022":2.9,"2023":2.5,"2024":2.2,"2025":1.7,"2026":2,"2027":1.8},"LUR":{"2019":3.7,"2020":3.9,"2021":4,"2022":3.7,"2023":3.5,"2024":3.4,"2025":3.4,"2026":3.4,"2027":3.4}},{"iso":"CHN","name":"China","region":"Asia-Pacific","NGDPD":{"2019":14581.031,"2020":15003.3,"2021":18194.575,"2022":18346.879,"2023":18367.061,"2024":18928.994,"2025":19626.191,"2026":21546.403,"2027":22939.132},"NGDP_RPCH":{"2019":6.1,"2020":2.3,"2021":8.6,"2022":3.1,"2023":5.4,"2024":5,"2025":5,"2026":4.5,"2027":4},"PCPIPCH":{"2019":2.9,"2020":2.5,"2021":0.9,"2022":2,"2023":0.2,"2024":0.2,"2025":0,"2026":1,"2027":1.4},"LUR":{"2019":5.2,"2020":5.6,"2021":5.1,"2022":5.6,"2023":5.2,"2024":5.1,"2025":5.1,"2026":5.1,"2027":5.1}},{"iso":"JPN","name":"Japan","region":"Asia-Pacific","NGDPD":{"2019":5245.755,"2020":5189.197,"2021":5227.016,"2022":4444.939,"2023":4389.312,"2024":4207.63,"2025":4453.094,"2026":4341.986,"2027":4467.61},"NGDP_RPCH":{"2019":-0.3,"2020":-4.3,"2021":3.6,"2022":1.2,"2023":0.9,"2024":0.1,"2025":1.2,"2026":0.7,"2027":0.7},"PCPIPCH":{"2019":0.5,"2020":0,"2021":-0.2,"2022":2.5,"2023":3.3,"2024":2.7,"2025":3.2,"2026":2,"2027":2.6},"LUR":{"2019":2.4,"2020":2.8,"2021":2.8,"2022":2.6,"2023":2.6,"2024":2.5,"2025":2.5,"2026":2.5,"2027":2.5}},{"iso":"KOR","name":"South Korea","region":"Asia-Pacific","NGDPD":{"2019":1751.046,"2020":1744.455,"2021":1943.893,"2022":1802.76,"2023":1843.95,"2024":1880.777,"2025":1881.748,"2026":2245.847,"2027":2539.463},"NGDP_RPCH":{"2019":2.3,"2020":-0.7,"2021":4.7,"2022":2.9,"2023":1.5,"2024":2.2,"2025":1.1,"2026":3.3,"2027":2.8},"PCPIPCH":{"2019":0.4,"2020":0.5,"2021":2.5,"2022":5.1,"2023":3.6,"2024":2.3,"2025":2.1,"2026":2.7,"2027":2.3},"LUR":{"2019":3.8,"2020":4,"2021":3.7,"2022":2.9,"2023":2.7,"2024":2.8,"2025":2.8,"2026":2.8,"2027":2.9}},{"iso":"AUS","name":"Australia","region":"Asia-Pacific","NGDPD":{"2019":1391.999,"2020":1366.592,"2021":1660.108,"2022":1731.293,"2023":1748.1,"2024":1799.014,"2025":1840.755,"2026":2110.657,"2027":2217.437},"NGDP_RPCH":{"2019":2,"2020":-2,"2021":5.4,"2022":4.2,"2023":2.1,"2024":1,"2025":2,"2026":1.9,"2027":1.6},"PCPIPCH":{"2019":1.6,"2020":0.9,"2021":2.8,"2022":6.6,"2023":5.6,"2024":3.2,"2025":2.8,"2026":3.9,"2027":3.1},"LUR":{"2019":5.2,"2020":6.5,"2021":5.1,"2022":3.7,"2023":3.7,"2024":4,"2025":4.2,"2026":4.4,"2027":4.7}},{"iso":"NZL","name":"New Zealand","region":"Asia-Pacific","NGDPD":{"2019":210.776,"2020":210.78,"2021":249.534,"2022":245.083,"2023":253.652,"2024":259.073,"2025":259.508,"2026":273.395,"2027":288.973},"NGDP_RPCH":{"2019":3,"2020":-1.2,"2021":5.5,"2022":2.7,"2023":2.2,"2024":-0.3,"2025":0.3,"2026":2,"2027":2.6},"PCPIPCH":{"2019":1.6,"2020":1.7,"2021":3.9,"2022":7.2,"2023":5.7,"2024":2.9,"2025":2.8,"2026":4.1,"2027":2.8},"LUR":{"2019":4.1,"2020":4.6,"2021":3.8,"2022":3.3,"2023":3.8,"2024":4.8,"2025":5.3,"2026":5.4,"2027":5.1}}]};
+window.GFI_CFG = {"metrics":[{"key":"NGDPD","label":"Size (US$)","unit":"usd","barTitle":"GDP, current US dollars","trendTitle":"GDP, US$ billions at current prices","tableTitle":"GDP, current prices (US$)","csvName":"GDP, current prices","csvUnit":"US$ billions"},{"key":"NGDP_RPCH","label":"Real growth (%)","unit":"pct","signed":true,"barTitle":"Real GDP growth","trendTitle":"Real GDP growth, % change","tableTitle":"Real GDP growth (% change from the year before)","csvName":"Real GDP growth","csvUnit":"annual % change"}],"csvFile":"gfi-gdp-imf-weo-oct2026.csv"};
+</script>
+<script>
+(function () {
+  var D = window.GFI_MACRO, CFG = window.GFI_CFG;
+  var YEARS = D.years, PROJ = D.proj_from;  // years >= PROJ are IMF projections
+  var M = CFG.metrics, state = { m: 0, year: D.default_year };
+  var byIso = {}; D.countries.forEach(function (c) { byIso[c.iso] = c; });
+  function isProj(y) { return +y >= +PROJ; }
+  function fmtv(v, met) {
+    if (met.unit === "usd") return v >= 1000 ? "$" + (v / 1000).toFixed(1) + " tn" : "$" + Math.round(v) + " bn";
+    if (met.signed) return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%";
+    return v.toFixed(1) + "%";
+  }
+  function val(c, met, y) { var s = c[met.key]; return s && s[y] !== undefined ? s[y] : undefined; }
+  function median(a) { a = a.slice().sort(function (x, y) { return x - y; }); var n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : undefined; }
+
+  /* ---------- ranked bars ---------- */
+  var bars = document.getElementById("bars"), tip = document.getElementById("tip");
+  function renderBars() {
+    var met = M[state.m], y = state.year, rows = [], missing = [];
+    D.countries.forEach(function (c) { var v = val(c, met, y); if (v === undefined) missing.push(c.name); else rows.push({ c: c, v: v }); });
+    rows.sort(function (a, b) { return b.v - a.v; });
+    var vals = rows.map(function (r) { return r.v; }), med = median(vals);
+    document.getElementById("viz-title").textContent = met.barTitle + ", " + y + (isProj(y) ? " (IMF projection)" : "");
+    document.getElementById("viz-sub").textContent = met.unit === "usd"
+      ? "Combined, all " + rows.length + " markets: " + fmtv(vals.reduce(function (a, b) { return a + b; }, 0), met)
+      : "Median of " + rows.length + " markets: " + fmtv(med, met);
+    var min = Math.min(0, Math.min.apply(null, vals)), max = Math.max(0, Math.max.apply(null, vals));
+    var pad = (max - min) * 0.18 || 1, lo = min < 0 ? min - pad * 0.6 : 0, hi = max + pad, span = hi - lo, z = (0 - lo) / span * 100;
+    bars.innerHTML = "";
+    rows.forEach(function (x) {
+      var row = document.createElement("div"); row.className = "bar" + (isProj(y) ? " proxy" : ""); row.setAttribute("role", "listitem");
+      var nm = document.createElement("div"); nm.className = "name"; nm.textContent = x.c.name;
+      var plot = document.createElement("div"); plot.className = "plot"; plot.tabIndex = 0;
+      plot.setAttribute("aria-label", x.c.name + ": " + fmtv(x.v, met));
+      var zl = document.createElement("div"); zl.className = "zero-line"; zl.style.left = z + "%"; plot.appendChild(zl);
+      if (met.unit !== "usd" && med !== undefined) { var ml = document.createElement("div"); ml.className = "med-line"; ml.style.left = ((med - lo) / span * 100) + "%"; plot.appendChild(ml); }
+      var f = document.createElement("div"); f.className = "fill " + (x.v >= 0 ? "pos" : "neg");
+      var w = Math.abs(x.v) / span * 100; f.style.left = (x.v >= 0 ? z : z - w) + "%"; f.style.width = Math.max(w, 0.4) + "%";
+      var lab = document.createElement("div"); lab.className = "val"; lab.textContent = fmtv(x.v, met);
+      if (x.v >= 0) lab.style.left = "calc(" + (z + w) + "% + 6px)"; else lab.style.right = "calc(" + (100 - (z - w)) + "% + 6px)";
+      plot.appendChild(f); plot.appendChild(lab);
+      var show = function () {
+        var prev = val(x.c, met, String(+y - 1)), extra = "";
+        if (prev !== undefined) extra = met.unit === "usd" ? "<br>Change from " + (+y - 1) + ": " + ((x.v / prev - 1) * 100 >= 0 ? "+" : "−") + Math.abs((x.v / prev - 1) * 100).toFixed(1) + "% in US dollars"
+          : "<br>" + (+y - 1) + ": " + fmtv(prev, met);
+        tip.innerHTML = "<b>" + x.c.name + "</b> " + fmtv(x.v, met) + (isProj(y) ? " <i>(projection)</i>" : "") + extra;
+        tip.hidden = false;
+        var cr = tip.parentNode.getBoundingClientRect(), pr = plot.getBoundingClientRect();
+        tip.style.left = Math.max(8, Math.min(pr.left - cr.left + (z + w) / 100 * pr.width + 12, cr.width - tip.offsetWidth - 8)) + "px";
+        tip.style.top = (pr.bottom - cr.top + 6) + "px";
+      };
+      var hide = function () { tip.hidden = true; };
+      plot.addEventListener("mouseenter", show); plot.addEventListener("mouseleave", hide); plot.addEventListener("focus", show); plot.addEventListener("blur", hide);
+      row.appendChild(nm); row.appendChild(plot); bars.appendChild(row);
+    });
+    document.getElementById("missing").textContent = missing.length ? "No IMF figure: " + missing.join(", ") + "." : "";
+    document.querySelectorAll("#seg-year button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.y === y)); });
+    document.querySelectorAll(".metric-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.m === state.m)); });
+  }
+  var seg = document.getElementById("seg-year");
+  YEARS.forEach(function (y) {
+    var b = document.createElement("button"); b.type = "button"; b.dataset.y = y; b.textContent = y + (isProj(y) ? "*" : "");
+    if (isProj(y)) b.title = "IMF projection";
+    b.onclick = function () { state.year = y; renderBars(); }; seg.appendChild(b);
+  });
+
+  /* ---------- trend lines ---------- */
+  var COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"];
+  var MAX = 6, picked = ["USA", "GBR", "DEU", "JPN"], colorOf = {}, indexed = false;
+  function assign() { var used = {}; picked.forEach(function (i) { if (colorOf[i]) used[colorOf[i]] = 1; }); picked.forEach(function (i) { if (!colorOf[i]) { colorOf[i] = COLORS.filter(function (c) { return !used[c]; })[0]; used[colorOf[i]] = 1; } }); Object.keys(colorOf).forEach(function (k) { if (picked.indexOf(k) < 0) delete colorOf[k]; }); }
+  var svg = document.getElementById("tr-svg"), ttip = document.getElementById("tr-tip"), NS = "http://www.w3.org/2000/svg";
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) if (a[k] !== null) e.setAttribute(k, a[k]); svg.appendChild(e); return e; }
+  function chips() {
+    var box = document.getElementById("tr-chips"); box.innerHTML = "";
+    D.countries.forEach(function (c) {
+      var on = picked.indexOf(c.iso) >= 0, b = document.createElement("button"), has = YEARS.some(function (y) { return val(c, M[state.m], y) !== undefined; });
+      b.type = "button"; b.setAttribute("aria-pressed", String(on));
+      b.innerHTML = (on ? "<i style='background:" + colorOf[c.iso] + "'></i>" : "") + c.name;
+      b.disabled = (!on && picked.length >= MAX) || !has;
+      b.onclick = function () { if (on) picked.splice(picked.indexOf(c.iso), 1); else picked.push(c.iso); draw(); };
+      box.appendChild(b);
+    });
+  }
+  function seriesVal(c, met, y) {
+    var v = val(c, met, y); if (v === undefined) return undefined;
+    if (indexed) { var b = val(c, met, YEARS[0]); return b ? v / b * 100 : undefined; }
+    return v;
+  }
+  function tfmt(v, met) { return indexed ? v.toFixed(0) : fmtv(v, met); }
+  function draw() {
+    assign(); chips();
+    var met = M[state.m], idxBox = document.getElementById("tr-index");
+    if (idxBox) { idxBox.style.display = met.unit !== "usd" ? "none" : ""; if (met.unit !== "usd") indexed = false; idxBox.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String((b.dataset.ix === "1") === indexed)); }); }
+    document.getElementById("tr-title").textContent = (indexed ? met.trendTitle.replace(/,.*$/, "") + ", indexed (" + YEARS[0] + " = 100)" : met.trendTitle) + ", " + YEARS[0] + "–" + YEARS[YEARS.length - 1];
+    var series = picked.map(function (iso) { var c = byIso[iso]; return { c: c, color: colorOf[iso], pts: YEARS.map(function (y, i) { return { i: i, y: y, v: seriesVal(c, met, y) }; }).filter(function (d) { return d.v !== undefined; }) }; });
+    var showMed = met.unit !== "usd" || indexed, med = [];
+    if (showMed) YEARS.forEach(function (y, i) { var a = []; D.countries.forEach(function (c) { var v = seriesVal(c, met, y); if (v !== undefined) a.push(v); }); if (a.length) med.push({ i: i, y: y, v: median(a) }); });
+    var vals = []; series.forEach(function (s) { s.pts.forEach(function (d) { vals.push(d.v); }); }); med.forEach(function (d) { vals.push(d.v); });
+    var W = svg.clientWidth || 800, H = 380, m = { l: 58, r: 128, t: 12, b: 30 };
+    var lo = Math.min.apply(null, vals.concat(met.unit === "usd" && !indexed ? [0] : [])), hi = Math.max.apply(null, vals.concat([indexed ? 100 : 1]));
+    if (!indexed && met.unit !== "usd") lo = Math.min(lo, 0);
+    var rng = hi - lo, step = met.unit === "usd" && !indexed ? Math.pow(10, Math.floor(Math.log10(rng || 1))) : (rng > 60 ? 20 : rng > 30 ? 10 : rng > 12 ? 5 : rng > 5 ? 2 : 1);
+    if (met.unit === "usd" && !indexed && rng / step < 4) step /= 2;
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+    var x = function (i) { return m.l + i / (YEARS.length - 1) * (W - m.l - m.r); };
+    var yy = function (v) { return m.t + (hi - v) / (hi - lo) * (H - m.t - m.b); };
+    svg.innerHTML = ""; svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var pi = YEARS.indexOf(String(PROJ));
+    if (pi > 0) { el("rect", { x: x(pi - 0.5), y: m.t, width: x(YEARS.length - 1) - x(pi - 0.5) + 12, height: H - m.t - m.b, "class": "proj-band" }); el("text", { x: x(pi - 0.5) + 6, y: m.t + 14, "class": "proj-lbl" }).textContent = "IMF projections"; }
+    for (var v = lo; v <= hi + 1e-9; v += step) {
+      el("line", { x1: m.l, x2: W - m.r, y1: yy(v), y2: yy(v), "class": (v === 0 && !indexed) ? "zero" : "grid" });
+      var lbl = indexed ? String(Math.round(v)) : met.unit === "usd" ? (v >= 1000 ? "$" + (v / 1000) + "tn" : "$" + v + "bn") : (met.signed ? (v > 0 ? "+" : v < 0 ? "−" : "") : "") + Math.abs(v) + "%";
+      el("text", { x: m.l - 8, y: yy(v) + 4, "text-anchor": "end" }).textContent = lbl;
+    }
+    YEARS.forEach(function (y, i) { el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }).textContent = y; });
+    function line(pts, color, cls) {
+      var a = pts.filter(function (d) { return d.i <= pi - 1 || pi < 0; }), b = pts.filter(function (d) { return pi >= 0 && d.i >= pi - 1; });
+      var mk = function (s) { return s.map(function (d, k) { return (k ? "L" : "M") + x(d.i) + "," + yy(d.v); }).join(""); };
+      if (a.length > 1) el("path", { d: mk(a), fill: "none", stroke: color, "stroke-width": cls ? 1.5 : 2, "class": cls || null, "stroke-linejoin": "round" });
+      if (b.length > 1) el("path", { d: mk(b), fill: "none", stroke: color, "stroke-width": cls ? 1.5 : 2, "stroke-dasharray": "5 4", "class": cls || null });
+    }
+    var ends = [];
+    if (med.length) { line(med, "var(--ink-3)", "med"); var lm = med[med.length - 1]; ends.push({ name: "Median, all markets", x: x(lm.i), y: yy(lm.v), cls: "lbl med-lbl" }); }
+    series.forEach(function (s) {
+      if (!s.pts.length) return; line(s.pts, s.color);
+      s.pts.forEach(function (d) { el("circle", { cx: x(d.i), cy: yy(d.v), r: 3.5, fill: isProj(d.y) ? "var(--card)" : s.color, stroke: s.color, "stroke-width": 2 }); });
+      var l = s.pts[s.pts.length - 1]; ends.push({ name: s.c.name, x: x(l.i), y: yy(l.v), cls: "lbl" });
+    });
+    ends.sort(function (a, b) { return a.y - b.y; }); for (var k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
+    var over = ends.length ? ends[ends.length - 1].y - (H - m.b - 18) : 0; if (over > 0) ends.forEach(function (e) { e.y -= over; });
+    ends.forEach(function (e) { el("text", { x: e.x + 10, y: e.y + 4, "class": e.cls }).textContent = e.name; });
+    document.getElementById("tr-legend").innerHTML = series.map(function (s) { return "<span><i style='background:" + s.color + "'></i>" + s.c.name + "</span>"; }).join("") + (med.length ? "<span><i class='med-sw'></i>Median of all markets</span>" : "");
+    document.getElementById("tr-note").textContent = series.length ? "Open dots and dashed lines are IMF projections." : "Pick a country above.";
+    var xh = el("line", { y1: m.t, y2: H - m.b, "class": "xhair", visibility: "hidden" });
+    var hit = el("rect", { x: m.l - 20, y: 0, width: W - m.l - m.r + 40, height: H, fill: "transparent" });
+    function at(i) {
+      xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+      var rows = series.map(function (s) { var d = s.pts.filter(function (q) { return q.i === i; })[0]; return d ? { s: s, v: d.v } : null; }).filter(Boolean).sort(function (a, b) { return b.v - a.v; });
+      var md = med.filter(function (q) { return q.i === i; })[0];
+      ttip.innerHTML = "<b>" + YEARS[i] + (isProj(YEARS[i]) ? " (projection)" : "") + "</b><br>" + rows.map(function (r) { return "<span style='color:" + r.s.color + "'>●</span> " + r.s.c.name + " " + tfmt(r.v, met); }).join("<br>") + (md ? "<br><span class='muted'>Median " + tfmt(md.v, met) + "</span>" : "");
+      ttip.hidden = false; var px = x(i) / W * svg.clientWidth; ttip.style.left = Math.min(px + 12, svg.clientWidth - ttip.offsetWidth - 4) + "px"; ttip.style.top = "16px";
+    }
+    hit.addEventListener("mousemove", function (e) { var r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width * W; at(Math.max(0, Math.min(YEARS.length - 1, Math.round((mx - m.l) / ((W - m.l - m.r) / (YEARS.length - 1)))))); });
+    hit.addEventListener("mouseleave", function () { ttip.hidden = true; xh.setAttribute("visibility", "hidden"); });
+  }
+  var ib = document.getElementById("tr-index");
+  if (ib) ib.querySelectorAll("button").forEach(function (b) { b.onclick = function () { indexed = b.dataset.ix === "1"; draw(); }; });
+
+  /* ---------- table ---------- */
+  function table() {
+    var met = M[state.m], t = document.getElementById("table");
+    document.getElementById("table-title").textContent = met.tableTitle;
+    var h = "<thead><tr><th>Country</th>" + YEARS.map(function (y) { return "<th" + (isProj(y) ? " class='projcol'" : "") + ">" + y + (isProj(y) ? "<span class='ptag'>projection</span>" : "") + "</th>"; }).join("") + "</tr></thead><tbody>";
+    var region = "";
+    D.countries.forEach(function (c) {
+      if (c.region !== region) { region = c.region; h += "<tr class='region'><td colspan='" + (1 + YEARS.length) + "'>" + region + "</td></tr>"; }
+      h += "<tr><td>" + c.name + "</td>" + YEARS.map(function (y) { var v = val(c, met, y); return "<td class='" + (isProj(y) ? "projcol " : "") + (v === undefined ? "na" : "") + "'>" + (v === undefined ? "–" : fmtv(v, met)) + "</td>"; }).join("") + "</tr>";
+    });
+    t.innerHTML = h + "</tbody>";
+  }
+  document.getElementById("dl").onclick = function () {
+    var lines = ["country,iso,indicator,unit," + YEARS.join(",")];
+    M.forEach(function (met) { D.countries.forEach(function (c) { lines.push(['"' + c.name + '"', c.iso, '"' + met.csvName + '"', '"' + met.csvUnit + '"'].concat(YEARS.map(function (y) { var v = val(c, met, y); return v === undefined ? "" : v; })).join(",")); }); });
+    lines.push(""); lines.push('"Source: IMF, World Economic Outlook database (October 2026). ' + PROJ + ' onward are IMF projections."');
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = CFG.csvFile; document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  function all() { renderBars(); draw(); table(); }
+  document.querySelectorAll(".metric-btn").forEach(function (b) { b.onclick = function () { state.m = +b.dataset.m; all(); }; });
+  window.addEventListener("resize", draw);
+  all();
+})();
+
+</script>
+</main>
+<footer class="footer"><div class="wrap">
+<span>© 2026 Global Foodservice Insights</span>
+<span><a href="feed.xml">RSS feed</a> · <a href="about.html">About these newsletters</a></span>
+</div></footer>
+</body>
+</html>
