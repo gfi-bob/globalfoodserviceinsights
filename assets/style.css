@@ -176,3 +176,10 @@ a:hover { color: var(--paprika); }
 .mt-mini a { display: block; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; text-decoration: none; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
 .mt-mini a:hover { border-color: var(--paprika); }
 .mt-mini b { display: block; font: 700 12px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+
+/* Bob's Take archive */
+.take-layout { max-width: var(--read); padding: 40px 0 64px; }
+.take-more { margin: 22px 0 0; font: 600 15px/1.4 var(--sans); }
+.editors-note .take-more { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.take-more a { text-decoration: none; }
+.take-more a:hover { text-decoration: underline; }
